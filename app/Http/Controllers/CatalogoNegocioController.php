@@ -157,13 +157,16 @@ class CatalogoNegocioController extends Controller
                 $referencias = match ($config['tabla']) {
                     'pilares' => [['patrocinios', 'pilar_id']],
                     'categorias' => [['patrocinios', 'categoria_id']],
-                    'marcas' => [['patrocinio_marca', 'marca_id'], ['evento_marca', 'marca_id']],
+                    'marcas' => [['patrocinio_marca', 'marca_id'], ['patrocinio_marca_acompanante', 'marca_id'], ['evento_marca', 'marca_id']],
                     'embotelladores' => [['patrocinios', 'ambito_id'], ['usuario_embotellador', 'embotellador_id'], ['eventos', 'ambito_id']],
                     'tipos_beneficio' => [['beneficios', 'tipo_beneficio_id']],
                     default => [],
                 };
                 foreach ($referencias as [$tabla, $campo]) {
                     abort_if(DB::table($tabla)->where($campo, $registro->id)->exists(), 409, 'El registro está en uso y no se puede eliminar.');
+                }
+                if ($config['tabla'] === 'pilares') {
+                    abort_if(DB::table('users')->where('alcance_operacion->tipo', 'PILARES')->whereJsonContains('alcance_operacion->pilar_ids', (int) $registro->id)->exists(), 409, 'El pilar está asignado a un alcance de operación y no se puede eliminar.');
                 }
                 $antes = $this->publico($request, $registro);
                 DB::table($config['tabla'])->where('id', $registro->id)->delete();

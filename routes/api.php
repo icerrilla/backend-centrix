@@ -59,6 +59,7 @@ Route::get('patrocinios', [PatrocinioController::class, 'index'])->middleware('c
 Route::get('patrocinios/{id}', [PatrocinioController::class, 'show'])->whereNumber('id')->middleware('centrix.sesion')->name('patrocinios.show');
 Route::post('patrocinios', [PatrocinioController::class, 'store'])->middleware('centrix.sesion:PATROCINIOS.CREAR')->name('patrocinios.store');
 Route::put('patrocinios/{id}', [PatrocinioController::class, 'update'])->whereNumber('id')->middleware('centrix.sesion:PATROCINIOS.EDITAR')->name('patrocinios.update');
+Route::delete('patrocinios/{id}', [PatrocinioController::class, 'destroy'])->whereNumber('id')->middleware('centrix.sesion:PATROCINIOS.ELIMINAR')->name('patrocinios.destroy');
 Route::patch('patrocinios/{id}/estado', [PatrocinioController::class, 'estado'])->whereNumber('id')->middleware('centrix.sesion')->name('patrocinios.estado');
 Route::post('patrocinios/{id}/imagen', [PatrocinioController::class, 'imagen'])->whereNumber('id')->middleware('centrix.sesion:PATROCINIOS.EDITAR')->name('patrocinios.imagen');
 Route::get('patrocinios/{id}/imagen', [PatrocinioController::class, 'verImagen'])->whereNumber('id')->middleware('centrix.sesion')->name('patrocinios.imagen.ver');

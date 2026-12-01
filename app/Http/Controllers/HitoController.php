@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AccesoNegocio;
+use App\Services\AlcanceOperacion;
 use App\Services\Bitacora;
 use App\Support\ApiResponse;
 use App\Support\EstadoCuenta;
@@ -27,7 +28,7 @@ class HitoController extends Controller
             'desde' => ['sometimes', 'date_format:Y-m-d'], 'hasta' => ['sometimes', 'date_format:Y-m-d', Rule::when($r->filled('desde'), 'after_or_equal:desde')],
             'page' => ['sometimes', 'integer', 'min:1'], 'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
         ]);
-        abort_if(isset($in['activo']) && ! $in['activo'] && ! $this->acceso->puede($r, 'HITOS.CONSULTAR'), 403);
+        abort_if(isset($in['activo']) && ! $in['activo'] && ! $this->acceso->puede($r, 'HITOS.CONSULTAR') && ! app(AlcanceOperacion::class)->consulta($r->user())->exists(), 403);
         $q = $this->acceso->query($r, 'hitos', 'HITOS');
         foreach (['patrocinio_id', 'evento_id', 'activo'] as $c) {
             if (isset($in[$c])) {

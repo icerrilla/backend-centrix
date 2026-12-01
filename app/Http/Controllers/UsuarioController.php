@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\ValidacionNegocio;
 use App\Models\Rol;
 use App\Models\User;
+use App\Services\AlcanceOperacion;
 use App\Services\Bitacora;
 use App\Services\EnlacesPassword;
 use App\Services\Sesiones;
@@ -76,6 +78,7 @@ class UsuarioController extends Controller
             $ambitos = $datos['ambito_ids'] ?? [];
             $extras = $datos['permisos_extra'] ?? [];
             unset($datos['ambito_ids'], $datos['permisos_extra']);
+            $datos['alcance_operacion'] = AlcanceOperacion::resolver($datos + ['permisos_extra' => $extras], null);
             $this->validarRol($datos['rol_id']);
             $usuario = new User;
             $usuario->forceFill($datos + ['password' => Str::random(64), 'requiere_establecer_password' => true])->save();
@@ -107,10 +110,14 @@ class UsuarioController extends Controller
             $extras = $datos['permisos_extra'] ?? null;
             unset($datos['ambito_ids'], $datos['permisos_extra']);
             $this->validarRol($datos['rol_id']);
+            $datos['alcance_operacion'] = AlcanceOperacion::resolver($datos + ($extras !== null ? ['permisos_extra' => $extras] : []), $usuario);
             $this->protegerUltimoAdmin($usuario, $datos['rol_id'], $usuario->activo);
             $cambios = [];
             $etiquetas = ['name' => 'nombre', 'apellido_paterno' => 'apellido paterno', 'apellido_materno' => 'apellido materno', 'usuario' => 'usuario', 'email' => 'correo', 'rol_id' => 'rol'];
             foreach ($datos as $campo => $valor) {
+                if ($campo === 'alcance_operacion') {
+                    continue;
+                }
                 if ((string) $usuario->$campo !== (string) $valor) {
                     $anterior = $campo === 'rol_id' ? $usuario->rol?->nombre : $usuario->$campo;
                     $nuevo = $campo === 'rol_id' ? Rol::find($valor)?->nombre : $valor;
@@ -134,7 +141,12 @@ class UsuarioController extends Controller
             if ($cambiaAcceso) {
                 $sesiones->revocar($usuario);
             }
+            $despues = $usuario->datosAuditoria();
+            $cambioPermisos = $antes['permisos_extra'] !== $despues['permisos_extra'] || $antes['alcance_operacion'] !== $despues['alcance_operacion'];
             $descripcion = $cambios ? 'Se actualizó '.implode('; ', $cambios).' del usuario '.$usuario->name.'.' : 'Se revisaron los datos del usuario '.$usuario->name.' sin cambios.';
+            if ($cambioPermisos) {
+                $descripcion = 'Se actualizaron los permisos extra o el alcance de operación del usuario '.$usuario->name.'.'.($cambios ? ' '.$descripcion : '');
+            }
             $bitacora->contexto($request, 'USUARIOS', 'EDITAR', $descripcion);
             $bitacora->detalle($request, 'USUARIO', $usuario->id, $antes, $usuario->datosAuditoria());
 
@@ -226,6 +238,13 @@ class UsuarioController extends Controller
                 $fail('El valor ya está registrado.');
             }
         };
+        if (is_array($request->input('permisos_extra'))) {
+            foreach ($request->input('permisos_extra') as $extra) {
+                if (! is_string($extra) || ! in_array($extra, AlcanceOperacion::EXTRAS, true)) {
+                    throw ValidacionNegocio::campo('permisos_extra', 'Selecciona únicamente permisos extra permitidos.');
+                }
+            }
+        }
         $validados = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
             'apellido_paterno' => ['nullable', 'string', 'max:255'], 'apellido_materno' => ['nullable', 'string', 'max:255'],
@@ -234,8 +253,9 @@ class UsuarioController extends Controller
             'rol_id' => ['required', 'integer', Rule::exists('roles', 'id')->where('activo', true)],
             'password' => ['prohibited'], 'password_confirmation' => ['prohibited'],
             'activo' => ['prohibited'], 'bloqueado' => ['prohibited'], 'intentos_fallidos' => ['prohibited'],
+            'alcance_operacion' => ['sometimes', 'nullable', 'array:tipo,pilar_ids,patrocinio_ids'],
             'permisos_extra' => ['sometimes', 'array', 'list'],
-            'permisos_extra.*' => ['required', 'string', 'distinct', Rule::in(['DOCUMENTOS.DESCARGAR'])],
+            'permisos_extra.*' => ['required', 'string', 'distinct', Rule::in(AlcanceOperacion::EXTRAS)],
             'ambito_ids' => ['sometimes', 'array', 'list'],
             'ambito_ids.*' => ['required', 'integer', 'distinct', Rule::exists('embotelladores', 'id')->where('activo', true)],
         ]);
@@ -251,6 +271,10 @@ class UsuarioController extends Controller
 
         if (array_key_exists('permisos_extra', $validados)) {
             $datos['permisos_extra'] = $validados['permisos_extra'];
+        }
+
+        if (array_key_exists('alcance_operacion', $validados)) {
+            $datos['alcance_operacion'] = $validados['alcance_operacion'];
         }
 
         return $datos;

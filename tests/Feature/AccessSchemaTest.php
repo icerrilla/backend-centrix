@@ -41,8 +41,8 @@ class AccessSchemaTest extends TestCase
         $this->assertSame(3, DB::table('roles')->count());
         $this->assertSame('ADMIN', DB::table('roles')->value('codigo'));
         $this->assertSame(15, DB::table('modulos')->count());
-        $this->assertSame(64, DB::table('permisos')->count());
-        $this->assertSame(64, DB::table('rol_permiso')->count());
+        $this->assertSame(66, DB::table('permisos')->count());
+        $this->assertSame(67, DB::table('rol_permiso')->count());
         $this->assertSame(1, User::count());
 
         // Repetir seed no reactiva roles inactivados ni cambia nombres personalizados.

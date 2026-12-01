@@ -21,7 +21,7 @@ class CatalogoPermisos
             'BENEFICIOS' => ['Beneficios', ['CONSULTAR', 'CREAR', 'EDITAR', 'ACTIVAR', 'REGISTRAR']],
             'DOCUMENTOS' => ['Documentos', ['CONSULTAR', 'SUBIR', 'EDITAR', 'RETIRAR', 'DESCARGAR']],
             'CONFIGURACION' => ['Configuración', ['EDITAR']],
-            'PATROCINIOS' => ['Patrocinios', ['CONSULTAR', 'CREAR', 'EDITAR', 'PUBLICAR', 'ARCHIVAR']],
+            'PATROCINIOS' => ['Patrocinios', ['CONSULTAR', 'CREAR', 'EDITAR', 'PUBLICAR', 'ARCHIVAR', 'ELIMINAR', 'VER_INVERSION']],
         ];
     }
 

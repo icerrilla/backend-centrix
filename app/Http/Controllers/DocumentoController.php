@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AccesoNegocio;
+use App\Services\AlcanceOperacion;
 use App\Services\ArchivosPrivados;
 use App\Services\Bitacora;
 use App\Support\ApiResponse;
@@ -25,7 +26,7 @@ class DocumentoController extends Controller
     public function index(Request $r)
     {
         $in = $r->validate(['patrocinio_id' => ['sometimes', 'integer', 'min:1'], 'evento_id' => ['sometimes', 'integer', 'min:1'], 'categoria' => ['sometimes', Rule::in(['CONTENIDO_VISUAL', 'REPORTE_POST_EVENTO', 'OTRO'])], 'estado' => ['sometimes', Rule::in(['ACTIVO', 'RETIRADO'])], 'page' => ['sometimes', 'integer', 'min:1'], 'per_page' => ['sometimes', 'integer', 'min:1', 'max:100']]);
-        abort_if(($in['estado'] ?? '') === 'RETIRADO' && ! $this->acceso->puede($r, 'DOCUMENTOS.CONSULTAR'), 403);
+        abort_if(($in['estado'] ?? '') === 'RETIRADO' && ! $this->acceso->puede($r, 'DOCUMENTOS.CONSULTAR') && ! app(AlcanceOperacion::class)->consulta($r->user())->exists(), 403);
         $q = $this->acceso->query($r, 'documentos', 'DOCUMENTOS');
         foreach (['patrocinio_id', 'evento_id', 'categoria', 'estado'] as $c) {
             if (isset($in[$c])) {

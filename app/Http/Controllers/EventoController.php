@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AccesoNegocio;
+use App\Services\AlcanceOperacion;
 use App\Services\ArchivosPrivados;
 use App\Services\Bitacora;
 use App\Support\ApiResponse;
@@ -106,7 +107,7 @@ class EventoController extends Controller
             $datos = array_fill_keys(['sede', 'ciudad', 'estado_republica', 'equipo_local', 'equipo_visitante', 'responsable', 'asistencia_estimada'], null);
             $datos = array_replace($datos, collect($in)->except('marca_ids')->all());
             $datos['ambito_id'] ??= $patrocinio->ambito_id;
-            if (! $this->acceso->puede($r, 'EVENTOS.CONSULTAR')) {
+            if (! $this->acceso->puede($r, 'EVENTOS.CONSULTAR') && ! app(AlcanceOperacion::class)->abarca($r->user(), $patrocinio->id)) {
                 abort_unless($patrocinio->estado === 'PUBLICADO' && in_array($datos['ambito_id'], $r->user()->ambitoIdsVisibles()), 404);
             }
             $datos['fecha_hora'] = $this->acceso->fechaUTC($in['fecha_hora']);

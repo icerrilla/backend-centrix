@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\Bitacora;
+use App\Services\InversionPatrocinio;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -34,10 +35,10 @@ class CatalogoAccesoController extends Controller
             $query->where('created_at', '<=', $input['fecha_hasta'].' 23:59:59');
         }
         $pagina = $query->paginate($input['per_page'] ?? 20);
-        $registros = collect($pagina->items())->map(function ($registro) {
+        $registros = collect($pagina->items())->map(function ($registro) use ($request) {
             $registro->cambios = $registro->cambios ? json_decode($registro->cambios, true) : [];
 
-            return $registro;
+            return app(InversionPatrocinio::class)->puedeVer($request->user()) ? $registro : app(InversionPatrocinio::class)->ocultarBitacora($registro);
         });
         $bitacora->contexto($request, 'BITACORA', 'CONSULTAR', 'Se consultó la bitácora de actividades.');
 

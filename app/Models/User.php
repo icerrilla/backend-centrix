@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Services\AlcanceOperacion;
 use App\Support\CatalogoPermisos;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -48,17 +49,22 @@ class User extends Authenticatable
     public function datosAuditoria(): array
     {
         return $this->only(['name', 'apellido_paterno', 'apellido_materno', 'usuario', 'email', 'rol_id', 'activo', 'bloqueado', 'intentos_fallidos', 'ultimo_acceso_at'])
-            + ['estado' => $this->estado(), 'ambito_ids' => $this->ambitoIdsVisibles(), 'permisos_extra' => $this->permisosExtra()];
+            + ['estado' => $this->estado(), 'ambito_ids' => $this->ambitoIdsVisibles(), 'permisos_extra' => $this->permisosExtra(), 'alcance_operacion' => $this->alcance_operacion];
     }
 
     public function permisosExtra(): array
     {
-        return DB::table('usuario_permiso_extra')->where('user_id', $this->id)->where('codigo', 'DOCUMENTOS.DESCARGAR')->pluck('codigo')->all();
+        return DB::table('usuario_permiso_extra')->where('user_id', $this->id)->whereIn('codigo', AlcanceOperacion::EXTRAS)->pluck('codigo')->all();
     }
 
     public function permisosExtraEfectivos(): array
     {
         return $this->rol?->activo ? Permiso::disponibles()->whereIn('codigo', $this->permisosExtra())->pluck('codigo')->all() : [];
+    }
+
+    public function tienePermisoRol(string $codigo): bool
+    {
+        return $this->rol?->activo && in_array($codigo, CatalogoPermisos::codigos(), true) && ($this->rol->esAdmin() || $this->rol->permisos()->disponibles()->where('permisos.codigo', $codigo)->exists());
     }
 
     public function tienePermiso(string $codigo): bool
@@ -81,6 +87,7 @@ class User extends Authenticatable
             'created_at' => $this->created_at?->toISOString(),
             'ambitos' => Embotellador::whereIn('id', $this->ambitoIdsVisibles())->orderByDesc('es_nacional')->orderBy('nombre')->get(['id', 'nombre'])->toArray(),
             'permisos_extra' => $this->permisosExtra(),
+            'alcance_operacion' => $this->alcance_operacion,
             'rol' => $this->rol?->only(['id', 'codigo', 'nombre']),
         ];
 
@@ -122,6 +129,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'alcance_operacion' => 'array',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'activo' => 'boolean',

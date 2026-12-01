@@ -1,10 +1,12 @@
 # Centrix — Referencia de la API
 
-Formato de consulta por endpoint, al estilo Swagger. Actualizado: 23/11/2026. No es una especificación OpenAPI ni instala Swagger en el servidor.
+Formato de consulta por endpoint, al estilo Swagger. Actualizado: 01/12/2026. No es una especificación OpenAPI ni instala Swagger en el servidor.
 
 **Servidor:** `https://backend-centrix.podium-sm.com/api`
 
-**Contenido:** 95 operaciones HTTP únicas. La colección tiene 99 peticiones en diecisiete carpetas porque incluye variantes de filtros y omite el alias `/modulos`.
+**Catálogo vigente:** 66 permisos en 15 módulos.
+
+**Contenido:** 96 operaciones HTTP únicas. La colección tiene 101 peticiones en diecisiete carpetas porque incluye variantes de filtros y omite el alias `/modulos`.
 
 ## Autenticación y formato
 
@@ -123,7 +125,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
         "codigo": "ADMIN",
         "nombre": "Administrador"
       },
-      "permisos_extra": []
+      "permisos_extra": [],
+      "alcance_operacion": null
     }
   },
   "errorMessageDTO": null
@@ -224,7 +227,8 @@ Sesión Bearer.
         "codigo": "ADMIN",
         "nombre": "Administrador"
       },
-      "permisos_extra": []
+      "permisos_extra": [],
+      "alcance_operacion": null
     }
   },
   "errorMessageDTO": null
@@ -498,7 +502,8 @@ Sesión Bearer. Permiso: `USUARIOS.CONSULTAR`.
           "codigo": "OPERADOR",
           "nombre": "Operador"
         },
-        "permisos_extra": []
+        "permisos_extra": [],
+        "alcance_operacion": null
       }
     ],
     "paginacion": {
@@ -596,7 +601,8 @@ Sesión Bearer. Permiso: `USUARIOS.CONSULTAR`.
       "codigo": "OPERADOR",
       "nombre": "Operador"
     },
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -708,7 +714,8 @@ No admite password, activo ni bloqueado en esta operación. La invitación falli
       "nombre": "Operador"
     },
     "acceso_enviado": true,
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -747,7 +754,8 @@ No admite password, activo ni bloqueado en esta operación. La invitación falli
       "nombre": "Operador"
     },
     "acceso_enviado": false,
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -882,7 +890,8 @@ No admite password, activo ni bloqueado en esta operación. La invitación falli
       "codigo": "OPERADOR",
       "nombre": "Operador"
     },
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -1020,7 +1029,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
       "codigo": "OPERADOR",
       "nombre": "Operador"
     },
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -1145,7 +1155,8 @@ Sesión Bearer. Permiso: `USUARIOS.DESBLOQUEAR`.
       "codigo": "OPERADOR",
       "nombre": "Operador"
     },
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -1259,7 +1270,8 @@ No admite password, activo ni bloqueado en esta operación. La invitación falli
       "nombre": "Operador"
     },
     "acceso_enviado": true,
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -1298,7 +1310,8 @@ No admite password, activo ni bloqueado en esta operación. La invitación falli
       "nombre": "Operador"
     },
     "acceso_enviado": false,
-    "permisos_extra": []
+    "permisos_extra": [],
+    "alcance_operacion": null
   },
   "errorMessageDTO": null
 }
@@ -1618,7 +1631,8 @@ Sesión Bearer. Permiso: `ROLES.CONSULTAR`.
               "crear": false,
               "editar": false,
               "publicar": false,
-              "archivar": false
+              "archivar": false,
+              "ver_inversion": false
             }
           }
         ]
@@ -1795,7 +1809,8 @@ Sesión Bearer. Permiso: `ROLES.CONSULTAR`.
           "crear": false,
           "editar": false,
           "publicar": false,
-          "archivar": false
+          "archivar": false,
+          "ver_inversion": false
         }
       }
     ]
@@ -1971,7 +1986,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
           "crear": false,
           "editar": false,
           "publicar": false,
-          "archivar": false
+          "archivar": false,
+          "ver_inversion": false
         }
       }
     ]
@@ -2155,7 +2171,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
           "crear": false,
           "editar": false,
           "publicar": false,
-          "archivar": false
+          "archivar": false,
+          "ver_inversion": false
         }
       }
     ]
@@ -2354,7 +2371,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
           "crear": false,
           "editar": false,
           "publicar": false,
-          "archivar": false
+          "archivar": false,
+          "ver_inversion": false
         }
       }
     ]
@@ -2520,7 +2538,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
         "crear": false,
         "editar": false,
         "publicar": false,
-        "archivar": false
+        "archivar": false,
+        "ver_inversion": false
       }
     }
   ]
@@ -2651,7 +2670,8 @@ Ejemplo de entrada (las variables se resuelven en Postman):
           "crear": false,
           "editar": false,
           "publicar": false,
-          "archivar": false
+          "archivar": false,
+          "ver_inversion": false
         }
       }
     ]
@@ -5856,7 +5876,11 @@ Sesión Bearer. Visibilidad según rol y ámbitos.
         "updated_at": "2026-11-17T18:00:00.000000Z",
         "beneficios_total": 0,
         "beneficios_agotados": 0,
-        "avance_beneficios": 0
+        "avance_beneficios": 0,
+        "fee": [],
+        "passion_points": [],
+        "marca_acompanante_ids": [],
+        "marcas_acompanantes": []
       }
     ],
     "paginacion": {
@@ -5980,7 +6004,11 @@ Sesión Bearer. Visibilidad según rol y ámbitos.
     "updated_at": "2026-11-17T18:00:00.000000Z",
     "beneficios_total": 0,
     "beneficios_agotados": 0,
-    "avance_beneficios": 0
+    "avance_beneficios": 0,
+    "fee": [],
+    "passion_points": [],
+    "marca_acompanante_ids": [],
+    "marcas_acompanantes": []
   },
   "errorMessageDTO": null
 }
@@ -6121,7 +6149,11 @@ No enviar estado ni rutas de imagen. POST crea BORRADOR; PUT reemplaza campos op
     "updated_at": "2026-11-17T18:00:00.000000Z",
     "beneficios_total": 0,
     "beneficios_agotados": 0,
-    "avance_beneficios": 0
+    "avance_beneficios": 0,
+    "fee": [],
+    "passion_points": [],
+    "marca_acompanante_ids": [],
+    "marcas_acompanantes": []
   },
   "errorMessageDTO": null
 }
@@ -6281,7 +6313,11 @@ No enviar estado ni rutas de imagen. POST crea BORRADOR; PUT reemplaza campos op
     "updated_at": "2026-11-17T18:00:00.000000Z",
     "beneficios_total": 0,
     "beneficios_agotados": 0,
-    "avance_beneficios": 0
+    "avance_beneficios": 0,
+    "fee": [],
+    "passion_points": [],
+    "marca_acompanante_ids": [],
+    "marcas_acompanantes": []
   },
   "errorMessageDTO": null
 }
@@ -6413,7 +6449,11 @@ Publicar requiere nombre,pilar,categoría,partner,ciudad/territorio,inicio,fin,i
     "updated_at": "2026-11-17T18:00:00.000000Z",
     "beneficios_total": 0,
     "beneficios_agotados": 0,
-    "avance_beneficios": 0
+    "avance_beneficios": 0,
+    "fee": [],
+    "passion_points": [],
+    "marca_acompanante_ids": [],
+    "marcas_acompanantes": []
   },
   "errorMessageDTO": null
 }
@@ -6575,7 +6615,11 @@ No enviar estado ni rutas de imagen. POST crea BORRADOR; PUT reemplaza campos op
     "updated_at": "2026-11-17T18:00:00.000000Z",
     "beneficios_total": 0,
     "beneficios_agotados": 0,
-    "avance_beneficios": 0
+    "avance_beneficios": 0,
+    "fee": [],
+    "passion_points": [],
+    "marca_acompanante_ids": [],
+    "marcas_acompanantes": []
   },
   "errorMessageDTO": null
 }
@@ -6648,7 +6692,7 @@ Los cinco módulos nuevos aportan 19 permisos; el catálogo total tiene 64 permi
 
 ### Usuarios: ampliación de POST/PUT y respuestas
 
-`permisos_extra`: arreglo opcional de códigos distintos. Solo admite DOCUMENTOS.DESCARGAR. POST omitido usa []; PUT omitido conserva lo actual, [] quita extras. Se administra con USUARIOS.CREAR/EDITAR, como se acordó; no es exclusivo de ADMIN. Aparece en GET usuarios, detalle y usuario de login/me. Los permisos efectivos son la unión del rol y extras, con rol/módulo/permiso activo y habilidades del token. Los cambios tienen efecto en la siguiente solicitud. Quitar un extra no retira un permiso también concedido por el rol. Cada cambio conserva anterior/nuevo en bitácora.
+Ver la ampliación de semana 3.1 al final del documento: ahora se admiten 20 códigos extra, con alcance de operación. Los campos permisos_extra y alcance_operacion se devuelven en usuarios, login y /me; administrarlos requiere USUARIOS.CREAR/EDITAR. Omitidos en PUT se conservan. Los cambios se auditan y tienen efecto en la siguiente petición. ADMIN conserva rol sin arreglo agrupado de permisos.
 
 ### Nuevos filtros y resumen de patrocinios
 
@@ -7704,3 +7748,225 @@ Los ejemplos siguientes corresponden a los tipos de dataResponse indicados en la
   }
 }
 ```
+
+## Semana 3.1 — ampliación vigente
+
+Estas reglas amplían la ficha técnica y la visibilidad de semana 3. Las rutas y códigos de permiso del catálogo no cambian: 95 operaciones, 64 permisos y colección de 99 peticiones, sin respuestas de ejemplo.
+
+### POST /api/patrocinios y PUT /api/patrocinios/{id}: campos nuevos
+
+| Campo | Tipo | Obligatorio | Regla |
+|---|---|---|---|
+| fee | array<string> | No | Productos/servicios; máximo 120 caracteres por texto, sin vacíos ni repetidos. |
+| passion_points | array<string> | No | Textos no vacíos, hasta 60 caracteres; se quitan espacios exteriores, sin duplicados ignorando mayúsculas. |
+| marca_acompanante_ids | array<integer> | No | IDs distintos de marcas activas; una inactiva se admite si el patrocinio ya la tenía como principal o acompañante. |
+
+En PUT, **solo los tres campos nuevos** se conservan al omitirse. fee:[] limpia el fee; passion_points:[] y marca_acompanante_ids:[] limpian las listas. Los campos anteriores mantienen su comportamiento documentado. marca_ids/marcas son las principales. No hay cruces entre listas. Publicar conserva los requisitos anteriores: fee y etiquetas no agregan obligaciones ni reemplazan inversion.
+
+Respuesta de lista/detalle/alta/edición: agrega fee como arreglo de textos, passion_points arreglo, marca_acompanante_ids y marcas_acompanantes [{id,nombre}]. Registros anteriores conservan marcas principales y devuelven fee:[] y listas nuevas vacías. Inversion total no se almacena ni se agrega como campo calculado de respuesta.
+
+```json
+{
+  "fee": [],
+  "passion_points": [
+    "Fútbol",
+    "Familia"
+  ],
+  "marca_acompanante_ids": [
+    3,
+    5
+  ]
+}
+```
+
+GET /api/patrocinios?marca_id=3 busca entre principales y acompañantes sin duplicar resultados. orden=inversion/-inversion usa únicamente inversion; nulos al final, desempate por ID descendente. Sin VER_INVERSION se ignoran ambos órdenes.
+
+### POST /api/usuarios y PUT /api/usuarios/{id}: permisos y alcance
+
+Permisos extra permitidos:
+
+| Módulo | Acciones extra |
+|---|---|
+| PATROCINIOS | CREAR, EDITAR, PUBLICAR, ARCHIVAR, VER_INVERSION |
+| BENEFICIOS | CREAR, EDITAR, ACTIVAR, REGISTRAR |
+| EVENTOS | CREAR, EDITAR, CANCELAR |
+| HITOS | CREAR, EDITAR, RETIRAR |
+| DOCUMENTOS | SUBIR, EDITAR, RETIRAR, DESCARGAR |
+| CATALOGO_MARCAS | CREAR |
+
+Los códigos son MODULO.ACCION. No admite CONSULTAR ni ningún otro código extra. La asignación granular por rol sigue disponible y no tiene esta restricción.
+
+| Campo | Tipo | Obligatorio | Regla |
+|---|---|---|---|
+| permisos_extra | array<string> | No | Sin duplicados. Omitido en POST: []; en PUT conserva; [] quita extras. |
+| alcance_operacion | object o null | Condicional | Obligatorio con extras operativos, salvo DOCUMENTOS.DESCARGAR, CATALOGO_MARCAS.CREAR y PATROCINIOS.VER_INVERSION. Omitido en PUT conserva. Sin operativos se limpia a null. |
+| alcance_operacion.tipo | string | Sí, con alcance | TODOS, PILARES o PATROCINIOS. |
+| alcance_operacion.pilar_ids | array<integer> | Con PILARES | No vacío para PILARES; IDs existentes, positivos y distintos. |
+| alcance_operacion.patrocinio_ids | array<integer> | Con PATROCINIOS | No vacío para PATROCINIOS; IDs existentes, positivos y distintos. |
+
+El servidor normaliza la lista que no corresponde al tipo a []; TODOS devuelve ambas vacías. No admite alcance no nulo sin extras operativos. PATROCINIOS.CREAR no se puede combinar con alcance PATROCINIOS. Si los extras se conservan, un alcance enviado se valida contra ellos.
+
+```json
+{
+  "permisos_extra": [
+    "PATROCINIOS.EDITAR",
+    "BENEFICIOS.REGISTRAR",
+    "DOCUMENTOS.SUBIR"
+  ],
+  "alcance_operacion": {
+    "tipo": "PILARES",
+    "pilar_ids": [
+      2
+    ],
+    "patrocinio_ids": []
+  }
+}
+```
+
+Respuesta: GET usuarios, detalle, login y /me agregan alcance_operacion normalizado o null y conservan permisos_extra. Login y /me de no ADMIN siguen entregando permisos agrupados como unión de rol y extras; true indica capacidad, no autorización para cualquier patrocinio. El front debe considerar también alcance_operacion. ADMIN conserva el formato acordado, sin arreglo agrupado.
+
+### Alcance: visibilidad y escritura
+
+TODOS incluye cualquier patrocinio de Nacional y los embotelladores asignados al usuario. PILARES agrega la condición del pilar; PATROCINIOS agrega la lista exacta de IDs. El alcance nunca elimina la restricción de ámbitos del patrocinio. Solo se activa con al menos un extra operativo disponible y permitido por el token; descargar o crear marcas, solos, no abren borradores.
+
+Dentro del alcance se ven borradores, publicados y archivados, junto con eventos de cualquier estado y ámbito propio, hitos retirados, beneficios inactivos, aplicaciones, documentos retirados y sus archivos. Esto último es el cambio confirmado respecto a la regla de ámbito propio del evento de semana 3. Fuera del alcance siguen las reglas normales de publicación, ámbito e inactividad. CONSULTAR del rol conserva su comportamiento global para su módulo.
+
+Cada escritura distingue la fuente del permiso: si el rol lo concede, el alcance extra no lo limita. Si solo viene del extra, el patrocinio de origen y el destino deben estar dentro del alcance. Se verifica también en archivos, imágenes de eventos, aplicaciones y cambios de estado con permiso dinámico. Crear/editar un patrocinio con extra exige pilar permitido (PILARES) y ámbito propio; no permite trasladarlo fuera del alcance.
+
+DOCUMENTOS.DESCARGAR conserva el comportamiento anterior: permite descargar documentos normalmente visibles fuera del alcance operativo; no concede visibilidad adicional por sí solo. CATALOGO_MARCAS.CREAR es global y no requiere alcance. No se cambia la regla de cupo/vigencia ni el bloqueo de aplicaciones en un beneficio inactivo.
+
+### Códigos y mensajes adicionales de semana 3.1
+
+Se mantiene la envoltura de éxito/error. Las altas siguen en 201, consultas/ediciones en 200. Sesión inválida/expirada: 401. Falta de permiso: 403. Recurso inexistente o completamente fuera de visibilidad: 404. Recurso visible pero operación fuera de alcance: 403. Validación: 422 con errors por campo.
+
+| HTTP | Campo / condición | Mensaje |
+|---|---|---|
+| 403 | Operación extra fuera del alcance | No tienes permiso para realizar esta acción. |
+| 422 | marca_acompanante_ids cruza principales | Una marca no puede ser principal y acompañante a la vez. |
+| 422 | permisos_extra desconocido | Selecciona únicamente permisos extra permitidos. |
+| 422 | alcance_operacion inválido/ausente | Selecciona un alcance de operación válido para los permisos extra. |
+| 422 | alcance sin operativos | No se admite alcance sin permisos extra de operación. |
+| 422 | lista inválida/duplicada | Los IDs del alcance deben ser listas sin duplicados. |
+| 422 | ID de tipo inválido | Los IDs del alcance deben ser enteros positivos. |
+| 422 | ID inexistente | Los registros seleccionados en el alcance deben existir. |
+| 422 | PILARES vacío | Selecciona al menos un pilar. |
+| 422 | PATROCINIOS vacío | Selecciona al menos un patrocinio. |
+| 422 | CREAR + PATROCINIOS | Crear patrocinios requiere alcance TODOS o PILARES. |
+| 422 | pilar_id de destino | El pilar está fuera de tu alcance. |
+| 422 | ambito_id de destino | El embotellador está fuera de tus ámbitos. |
+| 422 | fee, etiquetas o IDs mal formados | Los datos proporcionados no son válidos. |
+
+Las validaciones de alcance se entregan bajo errors.alcance_operacion. Los cambios de ficha, extras y alcance conservan anterior/nuevo en bitácora y descripciones para usuario. Las operaciones rechazadas no cambian datos. Las modificaciones de extras/alcance se reflejan en la siguiente petición sin volver a iniciar sesión.
+
+En DELETE /api/pilares/{id}, si el pilar está asignado a un alcance, devuelve 409: “El pilar está asignado a un alcance de operación y no se puede eliminar.”
+
+## Semana 3.2 — eliminación física de patrocinios
+
+El catálogo vigente tiene 65 permisos. PATROCINIOS agrega ELIMINAR, asignable y retirable por rol con ROLES.ASIGNAR_PERMISOS. No se permite en permisos_extra. Se conservan 15 módulos. Actualización de código sin migración nueva, siempre que semana 3.1 ya esté aplicada; registrar el permiso con AccessCatalogSeeder.
+
+### DELETE /api/patrocinios/{id}
+
+**Autenticación:** Bearer. **Permiso:** PATROCINIOS.ELIMINAR por rol, sujeto también a las habilidades del token y a la visibilidad existente del patrocinio. ADMIN conserva acceso completo. El permiso para eliminar basta para borrar los registros relacionados: no se exigen permisos de eliminación por cada módulo hijo.
+
+| Parámetro | Ubicación | Tipo | Obligatorio | Regla |
+|---|---|---|---|---|
+| id | path | integer | Sí | ID del patrocinio existente y visible. |
+| confirmar | body JSON | boolean | Sí | Enviar true; misma regla accepted usada para eliminar usuarios. Ausente, false, null o valor no aceptado: 422. |
+
+```json
+{
+  "confirmar": true
+}
+```
+
+Solo BORRADOR o ARCHIVADO. PUBLICADO devuelve 409 incluso si se tienen todos los permisos. Primero debe archivarse por el endpoint de estado, con PATROCINIOS.ARCHIVAR.
+
+Elimina eventos y sus imágenes/asociaciones de marcas, hitos, beneficios, aplicaciones y evidencias, documentos y archivos, contactos, asociaciones de marcas principales y acompañantes e imagen del patrocinio. Conserva las marcas, pilares, categorías, embotelladores, tipos de beneficio, usuarios y el historial de bitácora. No cambia permisos ni amplía alcances que mencionen ese patrocinio eliminado.
+
+Las filas se eliminan en una transacción. Los archivos privados se eliminan después de confirmar la transacción. Si una relación ajena inesperada impide el borrado, devuelve 409 y se conservan filas y archivos. No se elimina el historial de bitácora; se añade una entrada con autor, nombre, ID del patrocinio, datos anteriores y cantidades de registros relacionados eliminados.
+
+| HTTP | Mensaje | dataResponse |
+|---|---|---|
+| 200 | Patrocinio eliminado correctamente. | null |
+| 401 | La sesión no está disponible. Inicia sesión nuevamente. / La sesión expiró por inactividad. Inicia sesión nuevamente. | null |
+| 403 | No tienes permiso para realizar esta acción. / La cuenta no está disponible. | null |
+| 404 | No se encontró el recurso solicitado. | null |
+| 409 | Archívalo antes de eliminarlo. | null |
+| 409 | La operación entra en conflicto con información existente. Revisa sus relaciones o los datos registrados. | null |
+| 422 | Los datos proporcionados no son válidos. (errors.confirmar) | null |
+| 400 | Utiliza una conexión HTTPS segura. | null |
+| 500 | Ocurrió un error interno del servidor. | null |
+| 503 | El servicio no está disponible. | null |
+
+**Éxito**
+
+```json
+{
+  "statusCode": 200,
+  "message": "Patrocinio eliminado correctamente.",
+  "dataResponse": null,
+  "errorMessageDTO": null
+}
+```
+
+**Publicado: operación rechazada**
+
+```json
+{
+  "statusCode": 409,
+  "message": "Archívalo antes de eliminarlo.",
+  "dataResponse": null,
+  "errorMessageDTO": {
+    "statusCode": 409,
+    "message": "Archívalo antes de eliminarlo."
+  }
+}
+```
+
+Repetir un borrado exitoso devuelve 404. Esta entrega solo implementa el endpoint y su contrato: no se ejecutó limpieza directa de registros, incluyendo los IDs 2 y 3 mencionados en la solicitud.
+
+## Configuración solicitada para Operador (rol 5)
+
+La colección agrega una variante de PUT /api/roles/5/permisos que asigna 50 permisos de los diez módulos operativos y deja false las 16 acciones de USUARIOS, ROLES, PERMISOS, BITACORA y CONFIGURACION. Solo prepara la petición, no la ejecuta. Alternativa por terminal: `php artisan centrix:configurar-operador 5`; `--ver` muestra la propuesta sin guardar. Ver la guía de cPanel.
+
+## Semana 3.3 — fee de productos y privacidad de inversión (vigente)
+
+Esta sección actualiza las reglas anteriores de fees monetarios e inversión. No agrega rutas: 96 operaciones; colección de 101 peticiones sin ejemplos. Catálogo: 66 permisos en 15 módulos; el perfil completo de Operador contiene 50 permisos.
+
+### Fee: lista de textos
+
+POST/PUT /api/patrocinios y sus respuestas usan fee como array de textos. Predeterminado: []. Cada elemento es string no vacío de hasta 120 caracteres; se quitan espacios exteriores y se rechazan duplicados ignorando mayúsculas. Se rechazan montos numéricos y null con 422 y errors.fee o errors["fee.N"]. Omitir fee en PUT lo conserva; [] lo limpia.
+
+```json
+{"fee":["Producto para 5,000 asistentes","Hielera y exhibidores en barras"]}
+```
+
+La inversión total no suma fee: la única cantidad monetaria de esta ficha es inversion. orden=inversion/-inversion ordena por ese campo, con nulos al final, únicamente si se tiene permiso para verlo.
+
+### PATROCINIOS.VER_INVERSION
+
+Permiso granular de rol, agregable y retirable mediante la administración actual. ADMIN tiene acceso completo; Operador lo recibe al introducir por primera vez el permiso; Cliente no. El seeder no lo vuelve a conceder a Operador si se retira después. El comando configurar-operador sí reemplaza intencionalmente el perfil con todas las acciones operativas, incluida esta.
+
+También se acepta como permiso_extra individual, sin alcance, igual que DOCUMENTOS.DESCARGAR y CATALOGO_MARCAS.CREAR. Hay 20 códigos extra permitidos. VER_INVERSION por sí solo no permite ver borradores, ni otros ámbitos, ni documentos retirados. Login y /me de usuarios no ADMIN incluyen ver_inversion dentro del grupo PATROCINIOS; no se altera la excepción de formato de ADMIN. Se verifica también la habilidad del token.
+
+### GET /api/patrocinios y GET /api/patrocinios/{id}
+
+Sin el permiso: inversion=null; fee conserva sus textos públicos. orden=inversion o -inversion se ignora y se usa el orden predeterminado (ID descendente); los demás filtros y órdenes permanecen. Con permiso: inversion numérica o null real, orden ascendente/descendente permitido. El permiso no amplía la visibilidad. Revocarlo tiene efecto en la siguiente petición.
+
+### POST/PUT /api/patrocinios y otras respuestas de escritura
+
+Sin VER_INVERSION se ignora el valor recibido en inversion. Al editar se conserva exactamente el importe existente, incluso si el front envía null, cero, otro número o un valor inválido. Al crear sin permiso se guarda inversion=null; queda como borrador y habrá que completar el importe con una cuenta autorizada antes de publicarlo. Con permiso permanecen las validaciones monetarias previas: no negativo, hasta dos decimales; PUT omitido puede limpiar el campo según el contrato anterior.
+
+Alta, edición, cambio de estado y actualización de imagen también ocultan inversion con null si no hay permiso. No hay un camino alterno para consultar el importe mediante estas respuestas. La auditoría interna conserva los cambios reales; la representación pública no se utiliza como respaldo de auditoría. No se cambian los códigos de éxito: alta 201, actualización/estado/imagen 200.
+
+### GET /api/bitacora
+
+Requiere BITACORA.CONSULTAR como antes. Si además tiene VER_INVERSION y el token lo permite, ve la auditoría completa. Sin él, los valores anterior/nuevo de inversion se devuelven null, también en estructuras anidadas y en datos históricos. Se ocultan igualmente fees monetarios históricos y campos de respaldo numérico; se mantienen los fees nuevos de texto. Las descripciones que pudieran mostrar importes se sustituyen por “Se registró una actividad. Los importes se ocultan por permisos.”
+
+No se modifica ni borra el registro original de bitácora: solo se filtra su respuesta para ese lector. Los filtros, paginación y códigos de respuesta no cambian.
+
+### Respaldo y migración
+
+La migración 2026_12_01_000001_convert_fee_to_text_list copia antes todos los fees numéricos, incluidos null, a patrocinio_fee_respaldos (patrocinio_id,patrocinio_nombre,fee_anterior,respaldado_at), sin FK para conservarlos después de un borrado. Además renombra la columna monetaria a fee_monto_respaldo y crea fee JSON, inicializada a [] en todos los patrocinios existentes. No modifica inversion. Ningún campo ni tabla de respaldo se expone por la API; el respaldo se consulta administrativamente en base.
+
+Hay que aplicarla en mantenimiento porque MySQL confirma DDL de forma implícita. El rollback conserva la tabla de respaldo y restaura la columna monetaria; no convierte los textos nuevos a dinero. No usar migrate:fresh ni borrar la bitácora. Ver docs/semana3-3-cpanel.md para el despliegue.

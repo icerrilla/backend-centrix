@@ -2,7 +2,7 @@
   "info": {
     "name": "Centrix — Colección Postman",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Centrix, semana 3: peticiones por módulo, filtros opcionales y variables. Sin ejemplos de respuesta: consultar docs/contrato-api.md. Las operaciones de escritura sí modifican datos; revisar entorno e IDs antes de ejecutar."
+    "description": "Centrix semana 3.3: 101 peticiones, sin ejemplos de respuesta. fee es lista de productos/servicios; PATROCINIOS.VER_INVERSION controla importes en API y bitácora. Configurar variables y revisar entorno antes de ejecutar cambios. Contrato: docs/contrato-api.md."
   },
   "auth": {
     "type": "bearer",
@@ -248,6 +248,26 @@
     {
       "key": "usuario_permisos_extra",
       "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "patrocinio_fee",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "patrocinio_passion_points",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "patrocinio_marca_acompanante_ids",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "usuario_alcance_operacion",
+      "value": "null",
       "type": "string"
     }
   ],
@@ -588,14 +608,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"{{usuario_nombre}}\",\n  \"apellido_paterno\": \"{{usuario_apellido_paterno}}\",\n  \"apellido_materno\": \"{{usuario_apellido_materno}}\",\n  \"usuario\": \"{{usuario_login}}\",\n  \"email\": \"{{usuario_email}}\",\n  \"rol_id\": {{rol_id}},\n  \"ambito_ids\": {{usuario_ambito_ids}}\n,\n  \"permisos_extra\": {{usuario_permisos_extra}}\n}",
+              "raw": "{\n  \"nombre\": \"{{usuario_nombre}}\",\n  \"apellido_paterno\": \"{{usuario_apellido_paterno}}\",\n  \"apellido_materno\": \"{{usuario_apellido_materno}}\",\n  \"usuario\": \"{{usuario_login}}\",\n  \"email\": \"{{usuario_email}}\",\n  \"rol_id\": {{rol_id}},\n  \"ambito_ids\": {{usuario_ambito_ids}}\n,\n  \"permisos_extra\": {{usuario_permisos_extra}}\n,\n  \"alcance_operacion\": {{usuario_alcance_operacion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Al recibir 201, guarda los datos del usuario creado en las variables de la colección, sin cambiar el login administrativo ni el token Bearer. Los datos actuales corresponden a Jared (ID 8), que ya existe; cambia usuario y correo para crear otra cuenta.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
+            "description": "Al recibir 201, guarda los datos del usuario creado en las variables de la colección, sin cambiar el login administrativo ni el token Bearer. Los datos actuales corresponden a Jared (ID 8), que ya existe; cambia usuario y correo para crear otra cuenta.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.1: permisos_extra admite 20 códigos del contrato. Si hay extras de operación, configurar usuario_alcance_operacion como objeto TODOS/PILARES/PATROCINIOS. El valor null es válido sin extras operativos. En PUT omitir permisos_extra o alcance_operacion conserva lo actual; quitar los extras de operación limpia el alcance.\nSemana 3.3: PATROCINIOS.VER_INVERSION también se admite como extra, no requiere alcance y no amplía visibilidad."
           },
           "event": [
             {
@@ -656,14 +676,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"{{usuario_nombre}}\",\n  \"apellido_paterno\": \"{{usuario_apellido_paterno}}\",\n  \"apellido_materno\": \"{{usuario_apellido_materno}}\",\n  \"usuario\": \"{{usuario_login}}\",\n  \"email\": \"{{usuario_email_nuevo}}\",\n  \"rol_id\": {{rol_id}},\n  \"ambito_ids\": {{usuario_ambito_ids}}\n,\n  \"permisos_extra\": {{usuario_permisos_extra}}\n}",
+              "raw": "{\n  \"nombre\": \"{{usuario_nombre}}\",\n  \"apellido_paterno\": \"{{usuario_apellido_paterno}}\",\n  \"apellido_materno\": \"{{usuario_apellido_materno}}\",\n  \"usuario\": \"{{usuario_login}}\",\n  \"email\": \"{{usuario_email_nuevo}}\",\n  \"rol_id\": {{rol_id}},\n  \"ambito_ids\": {{usuario_ambito_ids}}\n,\n  \"permisos_extra\": {{usuario_permisos_extra}}\n,\n  \"alcance_operacion\": {{usuario_alcance_operacion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "PUT requiere los datos completos. Cambiar correo, usuario o rol revoca las sesiones del usuario editado.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
+            "description": "PUT requiere los datos completos. Cambiar correo, usuario o rol revoca las sesiones del usuario editado.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.1: permisos_extra admite 20 códigos del contrato. Si hay extras de operación, configurar usuario_alcance_operacion como objeto TODOS/PILARES/PATROCINIOS. El valor null es válido sin extras operativos. En PUT omitir permisos_extra o alcance_operacion conserva lo actual; quitar los extras de operación limpia el alcance.\nSemana 3.3: PATROCINIOS.VER_INVERSION también se admite como extra, no requiere alcance y no amplía visibilidad."
           }
         },
         {
@@ -1053,7 +1073,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"permisos\": [\n    {\n      \"modulo\": \"USUARIOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"desbloquear\": false,\n        \"eliminar\": false,\n        \"reenviar_acceso\": false\n      }\n    },\n    {\n      \"modulo\": \"ROLES\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"asignar_permisos\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"PERMISOS\",\n      \"permisos\": {\n        \"consultar\": true\n      }\n    },\n    {\n      \"modulo\": \"BITACORA\",\n      \"permisos\": {\n        \"consultar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_EMBOTELLADORES\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_MARCAS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_PILARES\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_CATEGORIAS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_TIPOS_BENEFICIO\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"PATROCINIOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"publicar\": false,\n        \"archivar\": false\n      }\n    },\n    {\n      \"modulo\": \"EVENTOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"cancelar\": false\n      }\n    },\n    {\n      \"modulo\": \"HITOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"retirar\": false\n      }\n    },\n    {\n      \"modulo\": \"BENEFICIOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"registrar\": false\n      }\n    },\n    {\n      \"modulo\": \"DOCUMENTOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"subir\": false,\n        \"editar\": false,\n        \"retirar\": false,\n        \"descargar\": false\n      }\n    },\n    {\n      \"modulo\": \"CONFIGURACION\",\n      \"permisos\": {\n        \"editar\": false\n      }\n    }\n  ]\n}",
+              "raw": "{\n  \"permisos\": [\n    {\n      \"modulo\": \"USUARIOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"desbloquear\": false,\n        \"eliminar\": false,\n        \"reenviar_acceso\": false\n      }\n    },\n    {\n      \"modulo\": \"ROLES\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"asignar_permisos\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"PERMISOS\",\n      \"permisos\": {\n        \"consultar\": true\n      }\n    },\n    {\n      \"modulo\": \"BITACORA\",\n      \"permisos\": {\n        \"consultar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_EMBOTELLADORES\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_MARCAS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_PILARES\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_CATEGORIAS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_TIPOS_BENEFICIO\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"PATROCINIOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"publicar\": false,\n        \"archivar\": false,\n        \"eliminar\": false,\n        \"ver_inversion\": false\n      }\n    },\n    {\n      \"modulo\": \"EVENTOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"cancelar\": false\n      }\n    },\n    {\n      \"modulo\": \"HITOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"retirar\": false\n      }\n    },\n    {\n      \"modulo\": \"BENEFICIOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"registrar\": false\n      }\n    },\n    {\n      \"modulo\": \"DOCUMENTOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"subir\": false,\n        \"editar\": false,\n        \"retirar\": false,\n        \"descargar\": false\n      }\n    },\n    {\n      \"modulo\": \"CONFIGURACION\",\n      \"permisos\": {\n        \"editar\": false\n      }\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1100,6 +1120,64 @@
             },
             "description": "Requiere ROLES.ELIMINAR. Rechaza el borrado si tiene usuarios asignados, incluso inactivos. ADMIN no se puede eliminar.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
           }
+        },
+        {
+          "name": "Operador (id 5) — asignar permisos de operación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles/5/permisos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roles",
+                "5",
+                "permisos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permisos\": [\n    {\n      \"modulo\": \"USUARIOS\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"desbloquear\": false,\n        \"eliminar\": false,\n        \"reenviar_acceso\": false\n      }\n    },\n    {\n      \"modulo\": \"ROLES\",\n      \"permisos\": {\n        \"consultar\": false,\n        \"crear\": false,\n        \"editar\": false,\n        \"activar\": false,\n        \"asignar_permisos\": false,\n        \"eliminar\": false\n      }\n    },\n    {\n      \"modulo\": \"PERMISOS\",\n      \"permisos\": {\n        \"consultar\": false\n      }\n    },\n    {\n      \"modulo\": \"BITACORA\",\n      \"permisos\": {\n        \"consultar\": false\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_EMBOTELLADORES\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"activar\": true,\n        \"eliminar\": true\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_MARCAS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"activar\": true,\n        \"eliminar\": true\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_PILARES\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"activar\": true,\n        \"eliminar\": true\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_CATEGORIAS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"activar\": true,\n        \"eliminar\": true\n      }\n    },\n    {\n      \"modulo\": \"CATALOGO_TIPOS_BENEFICIO\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"activar\": true,\n        \"eliminar\": true\n      }\n    },\n    {\n      \"modulo\": \"EVENTOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"cancelar\": true\n      }\n    },\n    {\n      \"modulo\": \"HITOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"retirar\": true\n      }\n    },\n    {\n      \"modulo\": \"BENEFICIOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"activar\": true,\n        \"registrar\": true\n      }\n    },\n    {\n      \"modulo\": \"DOCUMENTOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"subir\": true,\n        \"editar\": true,\n        \"retirar\": true,\n        \"descargar\": true\n      }\n    },\n    {\n      \"modulo\": \"CONFIGURACION\",\n      \"permisos\": {\n        \"editar\": false\n      }\n    },\n    {\n      \"modulo\": \"PATROCINIOS\",\n      \"permisos\": {\n        \"consultar\": true,\n        \"crear\": true,\n        \"editar\": true,\n        \"publicar\": true,\n        \"archivar\": true,\n        \"eliminar\": true,\n        \"ver_inversion\": true\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Reemplaza SOLO la asignación del rol id 5. Confirmar antes que corresponde a Operador mediante GET /roles/5. Requiere sesión ADMIN o ROLES.ASIGNAR_PERMISOS. Concede 50 permisos de operación y deja 16 en false: USUARIOS, ROLES, PERMISOS, BITACORA y CONFIGURACION. No cambia nombre, código ni estado del rol, no modifica ADMIN ni permisos extra de usuarios. Respuesta esperada 200: Permisos asignados correctamente. Se registra en bitácora. La petición preparada todavía no se ha enviado."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Permisos asignados al rol 5', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const rol = pm.response.json().dataResponse;",
+                  "    pm.expect(rol.id).to.eql(5);",
+                  "    const esperados = JSON.parse(pm.request.body.raw).permisos;",
+                  "    esperados.forEach(function (grupo) {",
+                  "        const actual = rol.permisos.find(function (g) { return g.modulo === grupo.modulo; });",
+                  "        pm.expect(actual, grupo.modulo).to.exist;",
+                  "        pm.expect(actual.permisos).to.eql(grupo.permisos);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -2731,7 +2809,7 @@
                 }
               ]
             },
-            "description": "Ejemplos ilustrativos del contrato vigente; no son respuestas capturadas de producción. Los filtros deshabilitados son opcionales: actívalos en Params. Los ejemplos no ejecutan solicitudes. Las respuestas JSON usan statusCode, message, dataResponse y errorMessageDTO."
+            "description": "Ejemplos ilustrativos del contrato vigente; no son respuestas capturadas de producción. Los filtros deshabilitados son opcionales: actívalos en Params. Los ejemplos no ejecutan solicitudes. Las respuestas JSON usan statusCode, message, dataResponse y errorMessageDTO.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
           }
         },
         {
@@ -2755,7 +2833,7 @@
                 "{{patrocinio_id}}"
               ]
             },
-            "description": "Ejemplos ilustrativos del contrato vigente; no son respuestas capturadas de producción. Los filtros deshabilitados son opcionales: actívalos en Params. Los ejemplos no ejecutan solicitudes. Las respuestas JSON usan statusCode, message, dataResponse y errorMessageDTO."
+            "description": "Ejemplos ilustrativos del contrato vigente; no son respuestas capturadas de producción. Los filtros deshabilitados son opcionales: actívalos en Params. Los ejemplos no ejecutan solicitudes. Las respuestas JSON usan statusCode, message, dataResponse y errorMessageDTO.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
           }
         },
         {
@@ -2785,14 +2863,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Patrocinio de prueba\",\n  \"pilar_id\": {{pilar_id}}\n}",
+              "raw": "{\n  \"nombre\": \"Patrocinio de prueba\",\n  \"pilar_id\": {{pilar_id}}\n,\n  \"fee\": {{patrocinio_fee}},\n  \"passion_points\": {{patrocinio_passion_points}},\n  \"marca_acompanante_ids\": {{patrocinio_marca_acompanante_ids}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Solo nombre y pilar son obligatorios. Nace BORRADOR y, si se omite ambito_id, se asigna Nacional.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
+            "description": "Solo nombre y pilar son obligatorios. Nace BORRADOR y, si se omite ambito_id, se asigna Nacional.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.1: fee y etiquetas opcionales; acompañantes separados de las marcas principales. En PUT omitir estos campos los conserva. [] limpia fee y las otras listas; fee ya no acepta montos ni null. Una marca no puede aparecer en ambas listas.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
           },
           "event": [
             {
@@ -2837,14 +2915,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Patrocinio de prueba\",\n  \"descripcion\": \"Descripción del patrocinio\",\n  \"pilar_id\": {{pilar_id}},\n  \"categoria_id\": {{categoria_id}},\n  \"marca_ids\": [{{marca_id}}],\n  \"contraparte\": \"Partner de prueba\",\n  \"alcance\": \"Nacional\",\n  \"ciudad_territorio\": \"Ciudad de México\",\n  \"vigencia_inicio\": \"2026-11-01\",\n  \"vigencia_fin\": \"2026-12-31\",\n  \"inversion\": 1000.25,\n  \"audiencia_promedio\": 500,\n  \"responsable\": \"Responsable de prueba\",\n  \"contactos\": [{\"nombre\":\"Contacto\",\"email\":\"contacto@example.com\",\"rol\":\"Director\"}]\n}",
+              "raw": "{\n  \"nombre\": \"Patrocinio de prueba\",\n  \"descripcion\": \"Descripción del patrocinio\",\n  \"pilar_id\": {{pilar_id}},\n  \"categoria_id\": {{categoria_id}},\n  \"marca_ids\": [{{marca_id}}],\n  \"contraparte\": \"Partner de prueba\",\n  \"alcance\": \"Nacional\",\n  \"ciudad_territorio\": \"Ciudad de México\",\n  \"vigencia_inicio\": \"2026-11-01\",\n  \"vigencia_fin\": \"2026-12-31\",\n  \"inversion\": 1000.25,\n  \"audiencia_promedio\": 500,\n  \"responsable\": \"Responsable de prueba\",\n  \"contactos\": [{\"nombre\":\"Contacto\",\"email\":\"contacto@example.com\",\"rol\":\"Director\"}]\n,\n  \"fee\": {{patrocinio_fee}},\n  \"passion_points\": {{patrocinio_passion_points}},\n  \"marca_acompanante_ids\": {{patrocinio_marca_acompanante_ids}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Contactos y marca_ids reemplazan sus listas. Puedes añadir ambito_id para otro embotellador; al omitirlo usa Nacional.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
+            "description": "Contactos y marca_ids reemplazan sus listas. Puedes añadir ambito_id para otro embotellador; al omitirlo usa Nacional.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.1: fee y etiquetas opcionales; acompañantes separados de las marcas principales. En PUT omitir estos campos los conserva. [] limpia fee y las otras listas; fee ya no acepta montos ni null. Una marca no puede aparecer en ambas listas.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
           }
         },
         {
@@ -2883,7 +2961,7 @@
                 }
               }
             },
-            "description": "BORRADOR -> PUBLICADO -> ARCHIVADO. PUBLICADO y ARCHIVADO pueden volver a BORRADOR. Publicar exige los campos del contrato y PATROCINIOS.PUBLICAR.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
+            "description": "BORRADOR -> PUBLICADO -> ARCHIVADO. PUBLICADO y ARCHIVADO pueden volver a BORRADOR. Publicar exige los campos del contrato y PATROCINIOS.PUBLICAR.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
           }
         },
         {
@@ -2908,7 +2986,7 @@
                 "imagen"
               ]
             },
-            "description": "Archivo JPG/PNG/WebP hasta 20 MB.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.",
+            "description": "Archivo JPG/PNG/WebP hasta 20 MB.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora.",
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -2943,7 +3021,43 @@
                 "imagen"
               ]
             },
-            "description": "Requiere el Bearer en cabecera y respeta la visibilidad. No colocar tokens en query. En Angular obtener como Blob con HttpClient.\n\nRespuestas y mensajes documentados en docs/contrato-api.md."
+            "description": "Requiere el Bearer en cabecera y respeta la visibilidad. No colocar tokens en query. En Angular obtener como Blob con HttpClient.\n\nRespuestas y mensajes documentados en docs/contrato-api.md.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
+          }
+        },
+        {
+          "name": "Eliminar patrocinio y registros relacionados",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patrocinios/{{patrocinio_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patrocinios",
+                "{{patrocinio_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmar\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requiere PATROCINIOS.ELIMINAR por rol y un patrocinio visible en BORRADOR o ARCHIVADO. PUBLICADO devuelve 409: Archívalo antes de eliminarlo. Borra físicamente el patrocinio, eventos, hitos, beneficios, aplicaciones, documentos, imágenes y evidencias asociados. Revisar el ID antes de enviar; no ejecutar toda la colección contra producción. Respuestas en docs/contrato-api.md.\nSemana 3.3: fee es lista de textos. Sin VER_INVERSION el importe se devuelve null, no se modifica al editar y el orden por inversión se ignora."
           }
         }
       ]

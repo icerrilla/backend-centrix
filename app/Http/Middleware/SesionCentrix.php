@@ -53,7 +53,7 @@ class SesionCentrix
             if ($permiso && (! $usuario->tienePermiso($permiso) || ! $token->can($permiso))) {
                 return ApiResponse::make(403, 'No tienes permiso para realizar esta acción.');
             }
-            $response = $next($request);
+            $response = $permiso ? app(ValidarAlcanceOperacion::class)->handle($request, $next, $permiso) : $next($request);
             if ($response->getStatusCode() < 400 && $token->exists) {
                 // No reinsertar tokens eliminados durante logout o cambios de acceso.
                 PersonalAccessToken::whereKey($token->id)->update(['last_used_at' => now()]);

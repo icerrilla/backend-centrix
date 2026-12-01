@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\ValidacionNegocio;
 use App\Services\AccesoNegocio;
+use App\Services\AlcanceOperacion;
 use App\Services\ArchivosPrivados;
 use App\Services\Bitacora;
 use App\Support\ApiResponse;
@@ -32,7 +33,7 @@ class BeneficioController extends Controller
     public function index(Request $r)
     {
         $in = $r->validate(['patrocinio_id' => ['sometimes', 'integer', 'min:1'], 'activo' => ['sometimes', 'boolean'], 'page' => ['sometimes', 'integer', 'min:1'], 'per_page' => ['sometimes', 'integer', 'min:1', 'max:100']]);
-        abort_if(isset($in['activo']) && ! $in['activo'] && ! $this->acceso->puede($r, 'BENEFICIOS.CONSULTAR'), 403);
+        abort_if(isset($in['activo']) && ! $in['activo'] && ! $this->acceso->puede($r, 'BENEFICIOS.CONSULTAR') && ! app(AlcanceOperacion::class)->consulta($r->user())->exists(), 403);
         $q = $this->acceso->query($r, 'beneficios', 'BENEFICIOS');
         foreach (['patrocinio_id', 'activo'] as $c) {
             if (isset($in[$c])) {

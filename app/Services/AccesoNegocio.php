@@ -18,15 +18,20 @@ class AccesoNegocio
 
     public function patrocinio(Builder $q, string $columna, User $u): void
     {
-        $q->whereIn($columna, DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO')->whereIn('ambito_id', $u->ambitoIdsVisibles()));
+        $q->where(function ($q) use ($columna, $u) {
+            $q->whereIn($columna, DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO')->whereIn('ambito_id', $u->ambitoIdsVisibles()))
+                ->orWhereIn($columna, app(AlcanceOperacion::class)->consulta($u));
+        });
     }
 
     public function eventos(Request $r): Builder
     {
         $q = DB::table('eventos');
         if (! $this->puede($r, 'EVENTOS.CONSULTAR')) {
-            $q->whereIn('patrocinio_id', DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO'))
-                ->whereIn('ambito_id', $r->user()->ambitoIdsVisibles());
+            $q->where(function ($q) use ($r) {
+                $q->where(fn ($q) => $q->whereIn('patrocinio_id', DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO'))->whereIn('ambito_id', $r->user()->ambitoIdsVisibles()))
+                    ->orWhereIn('patrocinio_id', app(AlcanceOperacion::class)->consulta($r->user()));
+            });
         }
 
         return $q;
@@ -39,14 +44,18 @@ class AccesoNegocio
         }
         $q = DB::table($tabla);
         if (! $this->puede($r, $modulo.'.CONSULTAR')) {
-            $this->patrocinio($q, 'patrocinio_id', $r->user());
-            if ($ocultarInactivos && in_array($tabla, ['hitos', 'beneficios'], true)) {
-                $q->where('activo', true);
-            }
-            if ($tabla === 'documentos') {
-                $q->where('estado', 'ACTIVO');
-                $this->eventoAsociadoVisible($q, $r);
-            }
+            $q->where(function ($q) use ($r, $tabla, $ocultarInactivos) {
+                $q->where(function ($q) use ($r, $tabla, $ocultarInactivos) {
+                    $q->whereIn('patrocinio_id', DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO')->whereIn('ambito_id', $r->user()->ambitoIdsVisibles()));
+                    if ($ocultarInactivos && in_array($tabla, ['hitos', 'beneficios'], true)) {
+                        $q->where('activo', true);
+                    }
+                    if ($tabla === 'documentos') {
+                        $q->where('estado', 'ACTIVO');
+                        $this->eventoAsociadoVisible($q, $r);
+                    }
+                })->orWhereIn('patrocinio_id', app(AlcanceOperacion::class)->consulta($r->user()));
+            });
         }
 
         return $q;
@@ -54,11 +63,11 @@ class AccesoNegocio
 
     public function eventoAsociadoVisible(Builder $q, Request $r): void
     {
-        // El permiso CONSULTAR del módulo hijo ya se comprobó; no heredar EVENTOS.CONSULTAR.
         $q->where(function ($q) use ($r) {
-            $q->whereNull('evento_id')->orWhereIn('evento_id', DB::table('eventos')->select('id')
-                ->whereIn('patrocinio_id', DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO'))
-                ->whereIn('ambito_id', $r->user()->ambitoIdsVisibles()));
+            $q->whereNull('evento_id')->orWhereIn('evento_id', DB::table('eventos')->select('id')->where(function ($q) use ($r) {
+                $q->where(fn ($q) => $q->whereIn('patrocinio_id', DB::table('patrocinios')->select('id')->where('estado', 'PUBLICADO'))->whereIn('ambito_id', $r->user()->ambitoIdsVisibles()))
+                    ->orWhereIn('patrocinio_id', app(AlcanceOperacion::class)->consulta($r->user()));
+            }));
         });
     }
 
@@ -71,7 +80,7 @@ class AccesoNegocio
         if ($patrocinio !== null && $evento->patrocinio_id !== $patrocinio) {
             throw ValidacionNegocio::campo('evento_id', 'El evento debe pertenecer al patrocinio seleccionado.');
         }
-        if ($validarAmbito && ! $this->puede($r, $modulo.'.CONSULTAR')) {
+        if ($validarAmbito && ! $this->puede($r, $modulo.'.CONSULTAR') && ! app(AlcanceOperacion::class)->abarca($r->user(), $evento->patrocinio_id)) {
             abort_unless(in_array($evento->ambito_id, $r->user()->ambitoIdsVisibles()), 404);
         }
     }

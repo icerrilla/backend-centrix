@@ -12,6 +12,8 @@ class AccessCatalogSeeder extends Seeder
     {
         DB::transaction(function () {
             $now = now();
+            $nuevoVerInversion = ! DB::table('permisos')->where('codigo', 'PATROCINIOS.VER_INVERSION')->exists();
+            $operadoresPrevios = DB::table('roles')->where(fn ($q) => $q->whereRaw('UPPER(codigo) = ?', ['OPERADOR'])->orWhereRaw('UPPER(nombre) = ?', ['OPERADOR']))->pluck('id')->all();
             DB::table('roles')->insertOrIgnore([
                 'codigo' => 'ADMIN', 'nombre' => 'Administrador', 'activo' => true,
                 'created_at' => $now, 'updated_at' => $now,
@@ -52,7 +54,24 @@ class AccessCatalogSeeder extends Seeder
             foreach (DB::table('permisos')->whereIn('codigo', CatalogoPermisos::codigos())->pluck('id') as $permisoId) {
                 DB::table('rol_permiso')->insertOrIgnore(['rol_id' => $admin->id, 'permiso_id' => $permisoId]);
             }
-            // No altera otros roles ni asigna permisos nuevos automáticamente a sus usuarios.
+            // Concesión inicial única: no vuelve a agregarlo si después se revoca.
+            if ($nuevoVerInversion) {
+                $ver = DB::table('permisos')->where('codigo', 'PATROCINIOS.VER_INVERSION')->value('id');
+                foreach (DB::table('roles')->where(fn ($q) => $q->whereRaw('UPPER(codigo) = ?', ['OPERADOR'])->orWhereRaw('UPPER(nombre) = ?', ['OPERADOR']))->get() as $operador) {
+                    $antes = DB::table('rol_permiso')->join('permisos', 'permisos.id', '=', 'rol_permiso.permiso_id')->where('rol_id', $operador->id)->orderBy('codigo')->pluck('codigo')->all();
+                    DB::table('rol_permiso')->insertOrIgnore(['rol_id' => $operador->id, 'permiso_id' => $ver]);
+                    if (in_array($operador->id, $operadoresPrevios, true)) {
+                        $nuevos = [...$antes, 'PATROCINIOS.VER_INVERSION'];
+                        sort($nuevos);
+                        DB::table('bitacora')->insert([
+                            'usuario_id' => null, 'usuario_nombre' => 'Administración por terminal', 'usuario_login' => 'seeder',
+                            'modulo' => 'ROLES', 'accion' => 'ASIGNAR_PERMISOS', 'resultado' => 'EXITOSO', 'descripcion' => 'Se habilitó inicialmente la consulta de inversión para el rol '.$operador->nombre.'.',
+                            'registro_tipo' => 'ROL', 'registro_id' => $operador->id, 'created_at' => now(), 'ip' => null,
+                            'cambios' => json_encode([['campo' => 'permisos', 'anterior' => $antes, 'nuevo' => $nuevos]], JSON_THROW_ON_ERROR),
+                        ]);
+                    }
+                }
+            }
         });
     }
 }
